@@ -1,12 +1,13 @@
-# cavechip-8
+# OpenChip-8
 
-A CHIP-8 emulator in Rust (cargo workspace: `chip8-core` library + `chip8-cli` binary).
+A CHIP-8 emulator in Rust (cargo workspace: `chip8-core` library, `chip8-cli`
+terminal/headless runner, and `chip8-asm` assembler library + CLI).
 Headless verification and terminal play, no GUI, no external emulation crates.
 
 ## Build and run (fresh clone)
 
 ```sh
-git clone <this repo> && cd cavechip-8
+git clone <this repo> && cd OpenChip-8
 cargo build
 sh scripts/generate-goldens.sh   # regenerates git-ignored golden frames (roms/*.ppm)
 sh verify.sh                     # fmt + clippy + build + test — must print "verify: OK"
