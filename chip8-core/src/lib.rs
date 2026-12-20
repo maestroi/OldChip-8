@@ -37,6 +37,26 @@ impl Default for Quirks {
     }
 }
 
+pub const FONT_BASE: u16 = 0x50;
+pub const FONT: [u8; 80] = [
+    0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+    0x20, 0x60, 0x20, 0x20, 0x70, // 1
+    0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+    0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+    0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+    0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+    0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+    0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+    0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+    0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+    0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+    0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+    0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+    0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+    0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+    0xF0, 0x80, 0xF0, 0x80, 0x80, // F
+];
+
 #[derive(Clone, Debug)]
 pub struct Cpu {
     pub memory: [u8; 4096],
@@ -55,8 +75,10 @@ pub struct Cpu {
 
 impl Cpu {
     pub fn new() -> Self {
+        let mut memory = [0u8; 4096];
+        memory[FONT_BASE as usize..FONT_BASE as usize + FONT.len()].copy_from_slice(&FONT);
         Cpu {
-            memory: [0u8; 4096],
+            memory,
             v: [0u8; 16],
             i: 0,
             pc: 0x200,
@@ -231,14 +253,10 @@ impl Cpu {
                     // wait for key release (non-blocking headless: no-op)
                 }
                 0x0029 => {
-                    let val = self.v[x];
-                    let i = self.i as usize;
-                    self.memory[i] = val / 100;
-                    self.memory[i + 1] = (val / 10) % 10;
-                    self.memory[i + 2] = val % 10;
+                    self.i = FONT_BASE + u16::from(self.v[x] & 0x0F) * 5;
                 }
                 0x0033 => {
-                    let val = self.memory[self.i as usize];
+                    let val = self.v[x];
                     let i = self.i as usize;
                     self.memory[i] = val / 100;
                     self.memory[i + 1] = (val / 10) % 10;
