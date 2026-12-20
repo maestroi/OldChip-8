@@ -30,7 +30,15 @@ Keypad: `R`/`A` = left, `S`/`D` = right, `Esc` = quit.
 
 ## Release
 
-`cargo build --release` produces `target/release/chip8-cli`.
+Current version: `0.2.0` (tag `v0.2.0`).
+
+`cargo build --release` produces `target/release/chip8-cli` and
+`target/release/chip8-asm`. Check the version with:
+
+```sh
+./target/debug/chip8-cli --version
+./target/debug/chip8-asm --version
+```
 CI builds debug + release from a fresh clone and runs `verify.sh` on push and pull request.
 
 ## Evidence

@@ -14,8 +14,12 @@ fn parse_key(s: &str) -> Option<u8> {
     None
 }
 
+fn usage_text() -> &'static str {
+    "usage: chip8-cli [--tui] [--frames N] [--screenshot out.ppm] [--quirks test-suite] [--input keys.txt] [--version] <rom>"
+}
+
 fn usage() -> ! {
-    eprintln!("usage: chip8-cli [--tui] [--frames N] [--screenshot out.ppm] [--quirks test-suite] [--input keys.txt] <rom>");
+    eprintln!("{}", usage_text());
     std::process::exit(2);
 }
 
@@ -30,6 +34,14 @@ fn main() -> ExitCode {
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
+            "--version" | "-V" => {
+                println!("chip8-cli {}", env!("CARGO_PKG_VERSION"));
+                return ExitCode::SUCCESS;
+            }
+            "--help" | "-h" => {
+                println!("{}", usage_text());
+                return ExitCode::SUCCESS;
+            }
             "--frames" => {
                 i += 1;
                 frames = args.get(i).map(|s| s.parse().unwrap());

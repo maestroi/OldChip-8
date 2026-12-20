@@ -167,3 +167,17 @@ fn cli_writes_binary_and_map() {
     assert!(json.contains("\"START\": 512"));
     assert!(json.contains("\"source_map\""));
 }
+
+#[test]
+fn cli_reports_its_package_version() {
+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_chip8-asm"))
+        .arg("--version")
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    assert_eq!(
+        stdout.trim(),
+        format!("chip8-asm {}", env!("CARGO_PKG_VERSION"))
+    );
+}
