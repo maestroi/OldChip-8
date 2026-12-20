@@ -1,5 +1,5 @@
 [workspace]
-members = ["chip8-core", "chip8-cli"]
+members = ["chip8-core", "chip8-cli", "chip8-asm"]
 resolver = "2"
 
 [workspace.package]

@@ -3,6 +3,10 @@
 version = 4
 
 [[package]]
+name = "chip8-asm"
+version = "0.1.0"
+
+[[package]]
 name = "chip8-cli"
 version = "0.1.0"
 dependencies = [

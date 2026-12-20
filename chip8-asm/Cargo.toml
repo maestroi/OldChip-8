@@ -1,0 +1,9 @@
+[package]
+name = "chip8-asm"
+version.workspace = true
+edition.workspace = true
+description = "Assembler for CHIP-8 assembly source"
+
+[[bin]]
+name = "chip8-asm"
+path = "src/main.rs"
